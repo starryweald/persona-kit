@@ -92,15 +92,17 @@ Show HN: persona-kit – evidence-based personal profile system for AI assistant
 
 ---
 
-## 文件清单（将被推送的，共 24 个）
+## 文件清单（将被推送的，共 33 个）
 
 ```
 .gitignore
+CHANGELOG.md
+DESIGN.md
 LICENSE
+PUBLISHING.md
 README.md
 README.zh.md
 SKILL.md
-DESIGN.md
 export/full.template.md
 export/portable.template.md
 interview/method.md

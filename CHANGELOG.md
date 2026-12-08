@@ -6,6 +6,40 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.1] — 2026-12-09
+
+### Fixed
+
+- **Blind calibration test: limits documented, not papered over.** §6.1 added to
+  `DESIGN.md` (with a Chinese counterpart in `interview/method.md`) stating five
+  specific weaknesses that were previously unstated:
+  1. Only the judge is blind — both versions come from a model that has already
+     read the profile, so the "baseline" is contaminated.
+  2. The AI cannot be blinded to its own output, so its own post-hoc reading of
+     the result is invalid; only the user's choice is clean data.
+  3. No control condition — a win cannot be separated from length, specificity,
+     or formatting differences.
+  4. Single trials are noise; a verdict needs repeated trials on tasks the
+     baseline would plausibly fail.
+  5. It measures felt fit, not correctness; it can be won by flattery.
+
+  Each limit now has an explicit mitigation (fresh-session baseline, one-variable
+  tests, placebo version, repeated trials, external raters).
+- `ledger/calibration.template.md` — added `生成端隔离` / `控制变量` / `安慰剂版`
+  fields so a test record states whether these controls were actually applied,
+  plus a pointer to §6.1 in the header.
+- `README.md` / `README.zh.md` — one paragraph added to the calibration section
+  noting that a win alone is weak evidence, and linking to §6.1.
+- `PUBLISHING.md` — file count corrected from 24 to 33 (`CHANGELOG.md` and
+  `PUBLISHING.md` were omitted from the manifest).
+
+### Notes
+
+No methodology change, hence patch rather than minor. The test itself is
+unchanged; only the claims made about it are now accurate.
+
+---
+
 ## [1.0.0] — 2026-12-08
 
 ### Summary

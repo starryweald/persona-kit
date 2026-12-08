@@ -154,6 +154,18 @@ Write to modules + changelog
 
 **Calibration test**: say "test the profile" at any time. The AI generates "baseline" and "profile" versions of the same task, shuffles them, and asks you to pick blind. A low win rate means the profile entries are too vague or being applied incorrectly — this is the profile's regression test.
 
+### 6.1  What the calibration test cannot establish
+
+The blinding is one-sided, and the design has holes. They are listed here rather than papered over, because a test whose limits are unstated invites overconfidence in its results.
+
+1. **Only the judge is blind, not the generator.** Both versions are produced by a model that has already read the profile in this session; profile context leaks into the "baseline." Isolation is partial, never guaranteed. *Mitigation:* generate the baseline in a fresh session with the profile unloaded, then compare across sessions.
+2. **The AI cannot be blind to its own output.** It always knows which version is which, so any interpretation of the result offered by the same AI is contaminated. The user's choice is the only clean datum.
+3. **There is no control condition.** A win does not separate "the profile captured you" from "the profile version happened to be longer, more specific, or better formatted." Generic quality confounds are not held constant. *Mitigation:* change one dimension per test, or add a third placebo version with fluent-but-irrelevant detail.
+4. **Single trials are noise.** One preference judgment is not a measurement. A verdict needs repeated trials on tasks the baseline model would plausibly get wrong.
+5. **It measures felt fit, not correctness.** A profile can win by flattering. The test answers "did this feel more like me," not "was this more accurate," and must never be cited as evidence that the profile improves factual work.
+
+None of this makes the test useless. It makes the test what it is: a cheap directional check with a material false-positive rate, not a validated instrument. A single win is weak evidence; a repeated pattern across different tasks is moderate evidence; a stronger claim requires external raters or a pre-registered task set, which this kit does not provide.
+
 ---
 
 ## 7  Respect and privacy

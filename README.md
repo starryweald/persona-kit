@@ -52,6 +52,8 @@ Every entry must be supported by observed signals. Entries you explicitly deny a
 
 Run `测一下档案` ("test the profile") at any time: the AI generates two versions of the same task — one with your profile loaded, one without — shuffles them, and asks you to pick. If the profile version doesn't win, the entries are too vague.
 
+A win, on its own, is weak evidence. The generator cannot be blinded to its own output, and no control condition holds generic quality constant. `DESIGN.md` §6.1 states five specific limits and how to mitigate each.
+
 ---
 
 ## Anti-sycophancy design

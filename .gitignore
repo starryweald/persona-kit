@@ -1,0 +1,18 @@
+# Filled personal data — never commit (templates ship as *.template.md)
+profile/*.md
+!profile/*.template.md
+
+ledger/*
+!ledger/*.template.md
+
+export/*
+!export/*.template.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
